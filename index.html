@@ -1,0 +1,167 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SONORA | Music Player</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+<div class="app">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="logo">
+            <i class="fa-solid fa-wave-square"></i>
+            SONORA<span>.</span>
+        </div>
+
+        <p class="menu-title">MENU</p>
+
+        <nav>
+            <a href="#" class="nav-link active" data-view="all">
+                <i class="fa-solid fa-house"></i> Home
+            </a>
+            <a href="#" class="nav-link" data-view="favorites">
+                <i class="fa-solid fa-heart"></i> Favorites
+            </a>
+            <a href="#" class="nav-link" data-view="all">
+                <i class="fa-solid fa-compact-disc"></i> Discover
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="premium-card">
+                <i class="fa-solid fa-crown"></i>
+                <h3>Feel the music</h3>
+                <p>Your world. Your sound. Your vibe.</p>
+            </div>
+            <p class="copyright">SONORA MUSIC © 2026</p>
+        </div>
+    </aside>
+
+    <!-- Main content -->
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <p class="welcome">WELCOME TO SONORA</p>
+                <h2>Discover your sound.</h2>
+            </div>
+
+            <div class="search-box">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="text" id="searchInput" placeholder="Search songs or artists...">
+            </div>
+        </header>
+
+        <!-- Hero -->
+        <section class="hero">
+            <div class="hero-content">
+                <span class="hero-tag">✦ YOUR DAILY SOUNDTRACK</span>
+                <h1>Music is the<br>language of <span>feelings.</span></h1>
+                <p>Escape reality. Discover new sounds. Feel every beat.</p>
+                <button class="hero-btn" id="exploreBtn">
+                    Explore Music <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </div>
+            <div class="hero-art">
+                <div class="orbit orbit-one"></div>
+                <div class="orbit orbit-two"></div>
+                <img src="https://images.unsplash.com/photo-1511379938547-c1f69419868d?w=600" alt="Music studio">
+                <div class="floating-note">♫</div>
+            </div>
+        </section>
+
+        <!-- Categories -->
+        <section class="section">
+            <div class="section-heading">
+                <div>
+                    <p class="small-heading">EXPLORE</p>
+                    <h2>Music for every mood</h2>
+                </div>
+            </div>
+
+            <div class="categories">
+                <button class="category active" data-category="All">All Music</button>
+                <button class="category" data-category="Chill">☁ Chill</button>
+                <button class="category" data-category="Pop">♫ Pop</button>
+                <button class="category" data-category="Electronic">⚡ Electronic</button>
+                <button class="category" data-category="Focus">◎ Focus</button>
+            </div>
+        </section>
+
+        <!-- Songs -->
+        <section class="section" id="musicSection">
+            <div class="section-heading">
+                <div>
+                    <p class="small-heading">YOUR PLAYLIST</p>
+                    <h2 id="listTitle">Trending Tracks</h2>
+                </div>
+                <span class="song-count" id="songCount">06 TRACKS</span>
+            </div>
+
+            <div class="song-grid" id="songGrid"></div>
+        </section>
+
+    </main>
+
+    <!-- Player -->
+    <footer class="player">
+
+        <div class="current-song">
+            <img id="currentCover" src="https://images.unsplash.com/photo-1511379938547-c1f69419868d?w=200" alt="Album">
+            <div class="current-info">
+                <h4 id="currentTitle">Select a song</h4>
+                <p id="currentArtist">SONORA PLAYER</p>
+            </div>
+            <button class="icon-btn favorite-current" id="currentFavorite">
+                <i class="fa-regular fa-heart"></i>
+            </button>
+        </div>
+
+        <div class="player-center">
+            <div class="controls">
+                <button class="control-btn" id="shuffleBtn" title="Shuffle">
+                    <i class="fa-solid fa-shuffle"></i>
+                </button>
+                <button class="control-btn" id="prevBtn" title="Previous">
+                    <i class="fa-solid fa-backward-step"></i>
+                </button>
+                <button class="play-btn" id="playBtn" title="Play">
+                    <i class="fa-solid fa-play"></i>
+                </button>
+                <button class="control-btn" id="nextBtn" title="Next">
+                    <i class="fa-solid fa-forward-step"></i>
+                </button>
+                <button class="control-btn" id="repeatBtn" title="Repeat">
+                    <i class="fa-solid fa-repeat"></i>
+                </button>
+            </div>
+
+            <div class="progress-area">
+                <span id="currentTime">0:00</span>
+                <input type="range" id="progressBar" value="0" min="0" max="100">
+                <span id="duration">0:00</span>
+            </div>
+        </div>
+
+        <div class="volume-area">
+            <i class="fa-solid fa-volume-high"></i>
+            <input type="range" id="volumeBar" min="0" max="1" step="0.01" value="0.7">
+        </div>
+
+    </footer>
+
+</div>
+
+<audio id="audio"></audio>
+
+<script src="script.js"></script>
+</body>
+</html>
